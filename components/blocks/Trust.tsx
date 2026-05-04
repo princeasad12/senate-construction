@@ -2,8 +2,18 @@
 
 import { motion } from "framer-motion";
 
-export default function Trust({ data }: any) {
-  const points = [
+// 1. Interface define ki taake build fail na ho
+interface TrustProps {
+  data: {
+    badge?: string;
+    heading?: string;
+    points?: { title: string; desc: string }[];
+  };
+}
+
+export default function Trust({ data }: TrustProps) {
+  // Default points agar data mein na hon
+  const points = data?.points || [
     { title: "Safety Intelligence", desc: "AI-driven safety monitoring on all construction sites." },
     { title: "Zero Delay Policy", desc: "Precision scheduling that guarantees project completion." },
     { title: "Value Engineering", desc: "Optimizing costs without compromising structural integrity." }
@@ -55,7 +65,9 @@ export default function Trust({ data }: any) {
             {data?.badge || "CORE STRENGTHS"}
           </motion.span>
           
-          <h2>{data?.heading || "Building Beyond Expectations."}</h2>
+          <h2 style={{ fontFamily: 'var(--font-heading)', marginTop: '20px' }}>
+            {data?.heading || "Building Beyond Expectations."}
+          </h2>
 
           <div style={{ marginTop: '40px' }}>
             {points.map((p, i) => (
@@ -79,6 +91,7 @@ export default function Trust({ data }: any) {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            className="btn-modern" // Apni CSS class use karna behtar hai
             style={{
               marginTop: '50px',
               padding: '18px 40px',

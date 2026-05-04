@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
-// --- Types ---
+// 1. Interface for Props (Build safe)
 interface Project {
   id: number;
   title: string;
@@ -17,23 +17,23 @@ interface Project {
   tags: string[];
 }
 
-const projectData: Project[] = [
-  { id: 1, title: "The Sky Atrium", category: "Commercial", year: "2026", location: "Dubai", size: "span-7", img: "/images/const-5.webp", tags: ["Steel Structure", "Eco-Glass"] },
-  { id: 2, title: "Vantage Villas", category: "Residential", year: "2026", location: "Karachi", size: "span-5", img: "/images/const-4.webp", tags: ["Modern", "Luxury"] },
-  { id: 3, title: "Industrial Hub", category: "Industrial", year: "2025", location: "Lahore", size: "span-5", img: "/images/complt-3.webp", tags: ["Logistics", "Solar Power"] },
-  { id: 4, title: "Grand Plaza", category: "Commercial", year: "2025", location: "Islamabad", size: "span-7", img: "/images/complt-4.webp", tags: ["Retail", "Concrete"] },
-  { id: 5, title: "Zenith Heights", category: "Urban", year: "2026", location: "London", size: "span-4", img: "/images/complt-5.webp", tags: ["Residential", "Tallest"] },
-  { id: 6, title: "Tech Park 1.0", category: "Commercial", year: "2024", location: "California", size: "span-8", img: "/images/complt-6.webp", tags: ["Smart Building", "Aluminum"] }
-];
+interface ProjectsProps {
+  data: Project[];
+}
 
 const categories = ["All", "Commercial", "Residential", "Industrial", "Urban"];
 
-export default function Projects() {
+export default function Projects({ data }: ProjectsProps) {
   const [filter, setFilter] = useState("All");
 
+  // Agar data prop na mile toh empty array use karein
+  const projectsList = data || [];
+
   const filteredProjects = useMemo(() => {
-    return filter === "All" ? projectData : projectData.filter((p) => p.category === filter);
-  }, [filter]);
+    return filter === "All" ? projectsList : projectsList.filter((p) => p.category === filter);
+  }, [filter, projectsList]);
+
+  if (projectsList.length === 0) return null;
 
   return (
     <section id="projects" className="projects-section">
@@ -48,7 +48,7 @@ export default function Projects() {
             transition={{ duration: 0.8 }}
           >
             <span className="section-subtitle-v2">Engineering Excellence</span>
-            <h2 className="project-main-heading">
+            <h2 className="project-main-heading" style={{ fontFamily: 'var(--font-heading)' }}>
               Our Global <br /> 
               <span className="heading-outline">Footprint.</span>
             </h2>
@@ -61,6 +61,7 @@ export default function Projects() {
                 key={cat}
                 onClick={() => setFilter(cat)}
                 className={`filter-btn-v2 ${filter === cat ? "active" : ""}`}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 {cat}
               </button>
@@ -87,6 +88,7 @@ export default function Projects() {
                   fill
                   className="project-img-v3"
                   priority={index < 2}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
 
                 <div className="project-content-v3">
@@ -95,7 +97,7 @@ export default function Projects() {
                     <span className="p-year">{project.year}</span>
                   </div>
                   
-                  <h3 className="p-title">{project.title}</h3>
+                  <h3 className="p-title" style={{ fontFamily: 'var(--font-heading)' }}>{project.title}</h3>
                   
                   <div className="p-tags-container">
                     {project.tags.map(tag => (
@@ -104,7 +106,6 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Arrow Icon */}
                 <div className="p-arrow-icon">
                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </div>
@@ -113,7 +114,7 @@ export default function Projects() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Footer */}
+        {/* Footer Stats Block */}
         <div className="projects-footer-v2">
             <div className="stats-group">
                 <div className="stat-item">
@@ -126,7 +127,7 @@ export default function Projects() {
                 </div>
             </div>
             
-            <Link href="/projects" className="view-more-btn">
+            <Link href="/projects" className="view-more-btn" style={{ fontFamily: 'var(--font-heading)' }}>
                 View All Projects
                 <span className="arrow-right">→</span>
             </Link>

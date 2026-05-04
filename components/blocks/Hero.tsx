@@ -1,11 +1,5 @@
 "use client";
-// ============================================
-// Hero Section — Vantage Construction
-// Author: Asad Khan | Date: May 3, 2026
-// Cinematic fullscreen — Pure CSS, no Tailwind
-// ============================================
 
-import { useEffect, useRef, useState } from "react";
 import { motion, easeOut } from "framer-motion";
 
 interface HeroProps {
@@ -21,7 +15,8 @@ interface HeroProps {
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 40 },
-  animate: { opacity: 1, y: 0 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
   transition: { duration: 0.8, ease: easeOut, delay },
 });
 
@@ -31,63 +26,50 @@ export default function Hero({ data }: HeroProps) {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  if (!data) return null;
+
   return (
     <section style={{ position: "relative", width: "100%", height: "100vh", minHeight: "680px", overflow: "hidden" }}>
-
-      {/* ── Background Image ── */}
       <div className="hero__bg" />
-
-      {/* ── Dark Gradient Overlay ── */}
       <div className="hero__overlay" />
-
-      {/* ── Blue Accent Overlay ── */}
       <div className="hero__tint" />
 
-      {/* ── Content ── */}
       <div className="hero__content container">
-
-        {/* Badge */}
         <motion.div {...fadeUp(0.1)}>
-          <span className="hero__badge">
+          <span className="hero__badge" style={{ fontFamily: 'var(--font-heading)' }}>
             <span className="hero__badge-dot" />
             {data.badge}
           </span>
         </motion.div>
 
-        {/* Heading */}
-        <motion.h1 className="hero__heading" {...fadeUp(0.25)}>
+        <motion.h1 className="hero__heading" {...fadeUp(0.25)} style={{ fontFamily: 'var(--font-heading)' }}>
           {data.heading}
           <br />
           <span className="hero__heading-accent">{data.headingAccent}</span>
         </motion.h1>
 
-        {/* Subheading */}
         <motion.p className="hero__sub" {...fadeUp(0.4)}>
           {data.subheading}
         </motion.p>
 
-        {/* CTAs */}
         <motion.div className="hero__ctas" {...fadeUp(0.55)}>
-          <a
-            href={data.cta1.href}
-            className="hero__cta-primary"
-            onClick={(e) => { e.preventDefault(); scrollTo(data.cta1.href); }}
+          <button 
+            className="hero__cta-primary" 
+            onClick={() => scrollTo(data.cta1.href)}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {data.cta1.label}
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </a>
-          <a
-            href={data.cta2.href}
-            className="hero__cta-outline"
-            onClick={(e) => { e.preventDefault(); scrollTo(data.cta2.href); }}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+          <button 
+            className="hero__cta-outline" 
+            onClick={() => scrollTo(data.cta2.href)}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {data.cta2.label}
-          </a>
+          </button>
         </motion.div>
 
-        {/* Stats row */}
         <motion.div className="hero__stats" {...fadeUp(0.7)}>
           {[
             { value: "320+", label: "Projects" },
@@ -95,30 +77,17 @@ export default function Hero({ data }: HeroProps) {
             { value: "98%", label: "Satisfaction" },
           ].map((s, i) => (
             <div key={i} className="hero__stat">
-              <span className="hero__stat-value">{s.value}</span>
+              <span className="hero__stat-value" style={{ fontFamily: 'var(--font-heading)' }}>{s.value}</span>
               <span className="hero__stat-label">{s.label}</span>
             </div>
           ))}
         </motion.div>
-
       </div>
 
-      {/* ── Scroll Indicator ── */}
-      <motion.div
-        className="hero__scroll"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-      >
+      <motion.div className="hero__scroll" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
         <div className="hero__scroll-line" />
         <span className="hero__scroll-text">Scroll</span>
       </motion.div>
-
-      {/* ── Bottom accent bar ── */}
-      <div className="hero__bottom-bar">
-        <div className="hero__bottom-bar-fill" />
-      </div>
-
     </section>
   );
 }

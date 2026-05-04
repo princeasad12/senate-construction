@@ -1,10 +1,23 @@
 "use client";
 
-import { content } from "@/data/content";
 import { motion } from "framer-motion";
 
-export default function About() {
-  const { about } = content;
+// Interface for type safety
+interface AboutProps {
+  data: {
+    badge: string;
+    heading: string;
+    body: string;
+    image: string;
+    points: string[];
+    floatingCard: { value: string; label: string };
+    cta: { label: string; href: string };
+  };
+}
+
+export default function About({ data }: AboutProps) {
+  // Guard clause to prevent build crash
+  if (!data) return null;
 
   return (
     <section id="about" className="about-section">
@@ -18,7 +31,7 @@ export default function About() {
           viewport={{ once: true }}
           className="about-image-wrapper"
         >
-          <img src={about.image} alt="Vantage Construction" className="about-main-img" />
+          <img src={data.image} alt="Vantage Construction" className="about-main-img" />
           
           <motion.div 
             initial={{ scale: 0.8, opacity: 0 }}
@@ -26,9 +39,11 @@ export default function About() {
             transition={{ delay: 0.4 }}
             className="about-experience-badge"
           >
-            <h3 style={{ fontSize: '3rem', fontWeight: 900, margin: 0 }}>{about.floatingCard.value}</h3>
+            <h3 style={{ fontSize: '3rem', fontWeight: 900, margin: 0, fontFamily: 'var(--font-heading)' }}>
+              {data.floatingCard.value}
+            </h3>
             <p style={{ fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', opacity: 0.9 }}>
-                {about.floatingCard.label}
+                {data.floatingCard.label}
             </p>
           </motion.div>
         </motion.div>
@@ -40,12 +55,14 @@ export default function About() {
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <span className="about-badge">{about.badge}</span>
-          <h2 className="about-heading" style={{ whiteSpace: 'pre-line' }}>{about.heading}</h2>
-          <p className="about-text">{about.body}</p>
+          <span className="about-badge" style={{ fontFamily: 'var(--font-heading)' }}>{data.badge}</span>
+          <h2 className="about-heading" style={{ whiteSpace: 'pre-line', fontFamily: 'var(--font-heading)' }}>
+            {data.heading}
+          </h2>
+          <p className="about-text">{data.body}</p>
 
           <div className="about-points">
-            {about.points.map((point, idx) => (
+            {data.points.map((point, idx) => (
               <div key={idx} className="point-item">
                 <span className="point-icon">✓</span>
                 {point}
@@ -53,7 +70,7 @@ export default function About() {
             ))}
           </div>
 
-          <a href={about.cta.href} className="btn-primary" style={{
+          <a href={data.cta.href} className="btn-primary" style={{
             background: '#1f2937',
             color: 'white',
             padding: '18px 35px',
@@ -61,9 +78,10 @@ export default function About() {
             display: 'inline-block',
             fontWeight: 700,
             textDecoration: 'none',
-            transition: 'all 0.3s'
+            transition: 'all 0.3s',
+            fontFamily: 'var(--font-heading)'
           }}>
-            {about.cta.label} →
+            {data.cta.label} →
           </a>
         </motion.div>
 

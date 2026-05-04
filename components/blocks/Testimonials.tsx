@@ -2,17 +2,25 @@
 
 import { motion } from "framer-motion";
 
-const reviews = [
-  { name: "Zubair Ahmed", role: "Project Director", text: "Vantage's commitment to safety and deadlines is exemplary. Precision at its best.", img: "/images/const-3.webp" },
-  { name: "Kamran Khan", role: "Real Estate Mogul", text: "The structural integrity they bring to the table is rare. Truly professional team.", img: "/images/complt-2.webp" },
-  { name: "M. Siddiqui", role: "Commercial Client", text: "Value engineering at its best. Optimized our costs by 15% without quality loss.", img: "/images/complt-3.webp" },
-  { name: "Arshad Malik", role: "Site Engineer", text: "Their handling of complex industrial blueprints is outstanding. Zero rework needed.", img: "/images/complt-4.webp" },
-  { name: "Fatima Noor", role: "Interior Lead", text: "They bridge the gap between design and durability perfectly. Best in the market.", img: "/images/complt-5.webp" }
-];
+// Interface define ki taake TypeScript error na de
+interface TestimonialProps {
+  data: {
+    name: string;
+    role: string;
+    text: string;
+    img: string;
+  }[];
+}
 
-export default function Testimonials() {
+export default function Testimonials({ data }: TestimonialProps) {
+  // Agar data na mile toh empty array use karein
+  const reviewsList = data || [];
+  
   // Infinite loop ke liye array ko double kar rahe hain
-  const duplicatedReviews = [...reviews, ...reviews];
+  const duplicatedReviews = [...reviewsList, ...reviewsList];
+
+  // Agar list khali hai toh section render hi na ho
+  if (reviewsList.length === 0) return null;
 
   return (
     <section className="testimonials-wrapper">
@@ -30,7 +38,8 @@ export default function Testimonials() {
            fontWeight: 900, 
            color: '#0f172a', 
            marginTop: '15px',
-           lineHeight: 1.1 
+           lineHeight: 1.1,
+           fontFamily: 'var(--font-heading)' // Humara custom font
          }}>
            Voice of Our Clients
          </h2>
@@ -47,13 +56,13 @@ export default function Testimonials() {
             x: {
               repeat: Infinity,
               repeatType: "loop",
-              duration: 35, // Smooth slow speed
+              duration: 35,
               ease: "linear",
             },
           }}
-          // Mobile par touch ya hover par animation slow ho jayegi taake banda parh sake
           whileHover={{ transition: { duration: 80, ease: "linear" } }}
           whileTap={{ transition: { duration: 80, ease: "linear" } }}
+          style={{ display: 'flex', whiteSpace: 'nowrap' }}
         >
           {duplicatedReviews.map((item, i) => (
             <div key={i} className="testimonial-card-premium">

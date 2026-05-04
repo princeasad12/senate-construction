@@ -1,8 +1,15 @@
 "use client";
-
 import React, { useEffect, useRef } from "react";
-import { content } from "@/data/content";
 import { motion, useInView, useSpring, useTransform } from "framer-motion";
+
+// 1. Interface define ki
+interface StatsProps {
+  data: {
+    value: number;
+    suffix: string;
+    label: string;
+  }[];
+}
 
 function Counter({ value }: { value: number }) {
   const ref = useRef(null);
@@ -17,13 +24,15 @@ function Counter({ value }: { value: number }) {
   return <motion.span ref={ref}>{display}</motion.span>;
 }
 
-export default function StatsBar() {
-  const { stats } = content;
+// 2. data ko as a prop receive kiya (Page.tsx se aane wala data)
+export default function StatsBar({ data }: StatsProps) {
+  // Agar prop khali ho toh crash na kare
+  if (!data) return null;
 
   return (
     <section className="stats-container">
       <div className="stats-grid">
-        {stats.map((stat, index) => (
+        {data.map((stat, index) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, y: 20 }}
